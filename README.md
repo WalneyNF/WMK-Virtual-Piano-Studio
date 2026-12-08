@@ -1,131 +1,194 @@
 # WMK Virtual Piano Studio
 
-**Estúdio virtual de piano e composição musical para a web.**
+**Piano virtual, reprodutor de músicas JSON e gerador de sequências musicais.**
 
-O **WMK Virtual Piano Studio** é um projeto de código aberto desenvolvido por Walney Moreira Klein. A proposta é oferecer um ambiente musical que funcione diretamente no navegador, permitindo tocar piano, criar composições, editar sequências, trabalhar com acordes e salvar músicas em arquivos JSON.
+O **WMK Virtual Piano Studio** é um projeto de Walney Moreira Klein que permite tocar notas no navegador, carregar composições em JSON, reproduzir sequências musicais, montar acordes e gerar arquivos JSON a partir de uma notação simples ou avançada.
 
-> **Estado do projeto:** estrutura inicial. Este repositório está começando e os recursos descritos no roteiro representam objetivos de desenvolvimento, não funcionalidades já concluídas.
+O projeto utiliza tecnologias nativas da web e pode ser executado localmente, sem instalação de frameworks ou dependências externas.
 
-## Objetivos
+## Funcionalidades disponíveis
 
-- Disponibilizar um piano virtual interativo.
-- Criar e editar melodias, acordes e sequências musicais.
-- Reproduzir composições com controle de andamento (BPM), pausa, retomada e parada.
-- Importar e exportar composições em JSON.
-- Construir uma biblioteca de músicas e exemplos.
-- Evoluir para um estúdio com múltiplas pistas e instrumentos.
-- Manter uma aplicação leve, que possa ser executada localmente ou hospedada como site estático.
+### Piano virtual
 
-## Tecnologias
+- Teclado visual com uma oitava exibida, de C4 a C5.
+- Reprodução de notas por clique.
+- Destaque visual da tecla durante a execução.
+- Síntese sonora no navegador por meio da Web Audio API.
+- Frequências cadastradas de C3 até G5, incluindo sustenidos.
 
-A implementação prioriza tecnologias nativas da plataforma web:
+### Reprodutor de músicas JSON
 
-- **HTML5** — estrutura da aplicação.
-- **CSS3** — interface responsiva e tema visual.
-- **JavaScript** — lógica do piano, editor e sequenciador.
-- **Web Audio API** — geração e processamento de áudio no navegador.
+- Carregamento de arquivos `.json`.
+- Reprodução de sequências de notas.
+- Reprodução de acordes, representados por arrays de notas.
+- Controles para tocar, pausar e parar.
+- Biblioteca com músicas de exemplo.
 
-A arquitetura poderá combinar síntese de áudio própria com instrumentos baseados em SoundFont, conforme a evolução do projeto.
+### Gerador de músicas
 
-## Visão do produto
+O gerador possui dois modos:
 
-A direção visual planejada utiliza tema escuro, grafite, roxo e prata, com uma interface organizada em painéis.
+**Modo simples**
 
-### Módulos planejados
+Informe as notas separadas por espaços:
 
-| Módulo | Objetivo |
+```text
+C4 C4 D4 C4 F4 E4
+```
+
+Defina um título e uma duração padrão para gerar o JSON.
+
+**Modo avançado**
+
+Informe cada nota seguida de sua duração:
+
+```text
+C4:0.5 D4:0.5 E4:1.0
+```
+
+Para criar acordes, utilize colchetes:
+
+```text
+[C4,E4,G4]:1.0 [F4,A4,C5]:1.0
+```
+
+Depois de gerar a composição, é possível visualizar o JSON, copiá-lo, baixá-lo ou carregá-lo no reprodutor.
+
+### Biblioteca de músicas
+
+O projeto inclui exemplos incorporados ao código:
+
+- Parabéns pra Você
+- Brilha Brilha Estrelinha
+- Jingle Bells
+- Asa Branca
+- Super Mario Bros
+
+## Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
 | --- | --- |
-| Piano virtual | Teclado interativo com várias oitavas |
-| Motor de áudio | Síntese, envelopes, volume e instrumentos |
-| Sequenciador | BPM, metrônomo, compassos, loop e transporte |
-| Piano Roll | Edição visual de notas e durações |
-| Editor de acordes | Criação e identificação de acordes |
-| Biblioteca | Organização e carregamento de composições |
-| JSON | Importação, validação e exportação de músicas |
-| MIDI | Integração e exportação MIDI em etapa futura |
+| HTML5 | Estrutura da interface |
+| CSS3 | Estilização do piano e dos controles |
+| JavaScript | Gerador, biblioteca e reprodução musical |
+| Web Audio API | Geração de áudio por osciladores |
+| JSON | Armazenamento e intercâmbio das composições |
 
-Consulte o histórico do projeto e as próximas versões para acompanhar o que já foi implementado.
+Não são necessários frameworks ou bibliotecas externas para executar a versão atual.
 
-## Formato de música JSON
+## Estrutura do projeto
 
-O formato JSON será utilizado para armazenar composições. A estrutura inicial pode representar uma sequência de notas ou acordes:
-
-```json
-{
-  "title": "Minha composição",
-  "bpm": 120,
-  "notes": [
-    { "note": "C4", "duration": 0.5 },
-    { "note": "E4", "duration": 0.5 },
-    { "note": ["C4", "E4", "G4"], "duration": 1.0 }
-  ]
-}
+```text
+WMK-Virtual-Piano-Studio/
+│
+├── index.html       # Interface principal
+├── style.css        # Estilos da aplicação e do teclado
+├── script.js        # Motor de áudio, gerador e biblioteca
+├── musica.json      # Exemplo de sequência de notas
+├── acordes.json     # Exemplo de composição com acordes
+├── README.md        # Documentação do projeto
+└── LICENSE          # Licença MIT
 ```
-
-A estrutura atual é uma referência inicial. A evolução do formato deverá preservar, sempre que possível, a compatibilidade com arquivos anteriores.
-
-### Formato futuro com múltiplas pistas
-
-A arquitetura planejada prevê uma versão de formato capaz de organizar faixas independentes, instrumentos, posição temporal e intensidade:
-
-```json
-{
-  "version": 2,
-  "title": "Minha composição",
-  "bpm": 120,
-  "timeSignature": "4/4",
-  "tracks": [
-    {
-      "name": "Melodia",
-      "instrument": "piano",
-      "notes": [
-        {
-          "note": "C4",
-          "start": 0,
-          "duration": 1,
-          "velocity": 100
-        }
-      ]
-    }
-  ]
-}
-```
-
-Esse exemplo documenta uma proposta de formato e não implica que a reprodução multipista já esteja implementada.
 
 ## Como executar
 
-Quando os arquivos da aplicação estiverem disponíveis:
+### Execução local
 
-1. Faça o download ou clone este repositório.
-2. Abra a pasta do projeto.
-3. Execute `index.html` em um navegador moderno.
+1. Baixe o repositório ou clone o projeto.
+2. Extraia os arquivos, caso tenha baixado um ZIP.
+3. Abra o arquivo `index.html` em um navegador moderno.
+4. Clique em uma tecla do piano ou carregue um arquivo JSON para começar.
 
-Para desenvolvimento, recomenda-se utilizar um servidor HTTP local. Não é necessário instalar frameworks para a arquitetura básica.
+Também é possível utilizar um servidor HTTP local, como a extensão Live Server do Visual Studio Code.
 
-## Compatibilidade
+### Clonar com Git
 
-O projeto é direcionado a navegadores modernos com suporte à Web Audio API. O navegador pode exigir uma interação do usuário antes de liberar a reprodução de áudio.
+```bash
+git clone https://github.com/WalneyNF/WMK-Virtual-Piano-Studio.git
+cd WMK-Virtual-Piano-Studio
+```
 
-## Roteiro de desenvolvimento
+Em seguida, abra `index.html` no navegador.
 
-- [ ] Estrutura inicial da aplicação e identidade visual WMK.
-- [ ] Piano virtual responsivo e teclado do computador.
-- [ ] Motor de áudio com controle dos osciladores.
-- [ ] Reprodução com BPM, pausa, retomada e parada precisos.
-- [ ] Importação, validação e exportação de JSON.
-- [ ] Biblioteca de músicas.
-- [ ] Editor Piano Roll.
-- [ ] Acordes, escalas e ferramentas de composição.
-- [ ] Múltiplas pistas e instrumentos.
-- [ ] Suporte a SoundFont.
-- [ ] Exportação MIDI e gravação de áudio.
+## Formato dos arquivos JSON
 
-Os itens serão marcados conforme forem implementados e testados.
+A versão atual utiliza um formato simples, com título, BPM e uma lista sequencial de notas.
+
+### Música com notas individuais
+
+```json
+{
+  "title": "Exemplo de Música",
+  "bpm": 120,
+  "notes": [
+    { "note": "C4", "duration": 0.5 },
+    { "note": "D4", "duration": 0.5 },
+    { "note": "E4", "duration": 0.5 },
+    { "note": "C5", "duration": 1.0 }
+  ]
+}
+```
+
+### Música com acordes
+
+```json
+{
+  "title": "Teste de Acordes",
+  "bpm": 120,
+  "notes": [
+    { "note": ["C4", "E4", "G4"], "duration": 1.0 },
+    { "note": ["F4", "A4", "C5"], "duration": 1.0 },
+    { "note": ["G4", "B4", "D4"], "duration": 1.0 },
+    { "note": ["C4", "E4", "G4"], "duration": 2.0 }
+  ]
+}
+```
+
+### Campos
+
+| Campo | Descrição |
+| --- | --- |
+| `title` | Nome da composição |
+| `bpm` | Andamento informado no arquivo |
+| `notes` | Lista de notas ou acordes |
+| `note` | Nome da nota, como `C4`, ou array de notas para um acorde |
+| `duration` | Duração numérica utilizada pelo reprodutor |
+
+**Observação sobre o BPM:** na implementação atual, a duração de cada evento é utilizada diretamente em segundos. O campo `bpm` é armazenado no JSON, mas ainda não altera o tempo de reprodução. A integração correta entre BPM e duração musical está prevista para uma evolução futura.
+
+## Limitações conhecidas da versão atual
+
+Esta versão é uma implementação inicial. Os pontos abaixo ainda precisam de evolução:
+
+- A pausa interrompe o agendamento da sequência, mas a retomada ainda não preserva corretamente a posição: o comando Tocar reinicia a música.
+- O comando Parar reinicia o índice da sequência; o encerramento imediato de sons já iniciados precisa ser aprimorado.
+- O BPM ainda não controla o andamento real da reprodução.
+- O teclado visual apresenta apenas uma oitava, embora o mecanismo tenha frequências cadastradas em uma faixa maior.
+- O áudio utiliza osciladores com onda senoidal; ainda não há instrumentos acústicos baseados em amostras ou SoundFonts.
+- A validação de arquivos JSON e das notas informadas no gerador pode ser aprimorada.
+- Ainda não há editor Piano Roll, gravação de áudio, exportação MIDI ou reprodução multipista.
+
+Esses itens são pontos de evolução, não recursos disponíveis na versão atual.
+
+## Roteiro de evolução
+
+- [ ] Corrigir o controle de reprodução, pausa, retomada e parada.
+- [ ] Aplicar o BPM corretamente às durações musicais.
+- [ ] Melhorar a validação e o tratamento de erros dos arquivos JSON.
+- [ ] Expandir o teclado visual para várias oitavas.
+- [ ] Adicionar controle de volume e formas de onda.
+- [ ] Implementar envelopes ADSR mais completos.
+- [ ] Criar editor visual de notas (Piano Roll).
+- [ ] Adicionar pistas e reprodução simultânea.
+- [ ] Integrar instrumentos SoundFont.
+- [ ] Implementar importação e exportação MIDI.
+- [ ] Adicionar gravação e exportação de áudio.
+
+O roteiro será atualizado conforme os recursos forem implementados e testados.
 
 ## Licença
 
-Este projeto é distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE) para conhecer os termos de uso, cópia, modificação e distribuição.
+Este projeto está disponível sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE) para obter o texto completo da licença e as condições de utilização, modificação e distribuição.
 
 ## Autor
 
