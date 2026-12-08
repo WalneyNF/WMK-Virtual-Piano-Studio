@@ -1,5 +1,11 @@
 # WMK Virtual Piano Studio
 
+<p align="center">
+  <img src="wmk_logo.png" alt="Logotipo do WMK Virtual Piano Studio" width="520">
+</p>
+
+<p align="center"><strong>Crie • Toque • Aprenda</strong></p>
+
 **Piano virtual, reprodutor de músicas JSON e gerador de sequências musicais.**
 
 O **WMK Virtual Piano Studio** é um projeto de Walney Moreira Klein que permite tocar notas no navegador, carregar composições em JSON, reproduzir sequências musicais, montar acordes e gerar arquivos JSON a partir de uma notação simples ou avançada.
